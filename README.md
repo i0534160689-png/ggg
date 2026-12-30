@@ -1,28 +1,15 @@
-# Restore C Drive (Windows 10 / 11)
+# החזרת כונן C – Restore C
 
-A tiny, offline utility to restore **C:** drive visibility in Windows Explorer when it has been hidden using the `NoDrives` or `NoViewOnDrive` registry policy.
+**[הורדת Restore_C.exe](https://github.com/i0534160689-png/ggg/raw/refs/heads/main/Restore_C.exe)**
 
-## Running
+1. הורד את הקובץ והפעל בלחיצה כפולה.
+2. אשר את בקשת הרשאת המנהל (UAC) ואת חלון האישור בעברית.
+3. אם בוצע שינוי, צא מהחשבון והיכנס שוב, או הפעל מחדש את המחשב.
 
-1. Click **Code → Download ZIP** at the top of this repository, and extract the ZIP.
-2. Double-click **Restore_C.cmd**.
-3. Approve the Windows **User Account Control** prompt if shown.
-4. Sign out and back in, or restart Windows Explorer, to refresh the display.
+קובץ עצמאי עבור Windows 10/11 ‏64-bit (x64), ללא התקנה, PowerShell, Python או אינטרנט. הוא מתקן את סיבית C בלבד בערכי NoDrives ו-NoViewOnDrive של Explorer ברמת המשתמש שמריץ את הכלי וברמת המחשב; יתר הסיביות נשמרות. אם אישור UAC דורש כניסה לחשבון מנהל אחר, הגדרות המשתמש שייבדקו הן שלו. מדיניות ארגונית או כלי קיוסק עשויים להחיל מחדש את ההגדרה. הקובץ אינו חתום דיגיטלית.
 
-There is **no need to install Python or PowerShell separately**. Windows already provides PowerShell.
+נבדקו מבנה קובץ Windows ופעולת שינוי הסיביות באמצעות בדיקות מדומות. לא בוצעה הרצה במחשב Windows בפועל.
 
-**Important:** This only clears the C-drive bit from the specified drive-hiding policies in both current-user and machine-wide policy locations. Other drive restrictions are preserved. If the restriction is enforced through Group Policy, kiosk software, or another security product, it may return. The utility does not bypass administrator authentication or remove other security controls.
+קוד המקור וכלי הבנייה נמצאים בתיקיית source. לבנייה חוזרת בסביבת Linux x86-64 עם GCC, GNU ld, objcopy ו-Python 3: `cd source && python3 build.py`. קבצי CMD ו-PS1 הקודמים נשארו במאגר כחלופה.
 
-The `.cmd` file requires `Restore_C.ps1` in the **same directory**.
-
-## Run the script manually as an administrator
-
-Right-click the Windows Start button, select **Terminal (Admin)** / **Windows PowerShell (Admin)**, then run the script from its extracted location using:
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\path\to\Restore_C.ps1"
-```
-
-## No executable release yet
-
-The included `.cmd` is a double-clickable Windows launcher, not a compiled `.exe`. It raises the normal UAC consent prompt when needed.
+SHA-256: `59e9c45224f32a20a7690cbaff25e1f57679b5f99acd9458a2e55140f5edfee3`
